@@ -225,10 +225,10 @@ impl StencilApp {
                 )
                 .id_salt("pref-theme")
                 .show(ui);
-                let scale_label = crate::i18n::t("Interface scale");
-                let _ = Text::new(scale_label.clone()).role(TypeRole::Label).show(ui);
+                // The Select carries the "Interface scale" label itself; a Text line above it
+                // would show the same words twice.
                 let _ = Select::new(
-                    scale_label,
+                    crate::i18n::t("Interface scale"),
                     Bind::bound(&mut scale),
                     &scale_entries,
                 )
